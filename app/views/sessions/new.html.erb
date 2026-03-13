@@ -1,0 +1,21 @@
+<h1>Sign In</h1>
+
+<% if flash[:alert] %>
+  <p class="alert"><%= flash[:alert] %></p>
+<% end %>
+
+<%= form_with url: session_path do |f| %>
+  <div class="field">
+    <%= f.label :email_address, "Email" %>
+    <%= f.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password %>
+    <%= f.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+  </div>
+
+  <%= f.submit "Sign In", class: "btn" %>
+<% end %>
+
+<p><%= link_to "Don't have an account? Sign up", new_registration_path %></p>

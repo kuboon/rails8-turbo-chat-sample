@@ -1,0 +1,19 @@
+<div class="rooms-header">
+  <h1>My Rooms</h1>
+  <%= link_to "New Room", new_room_path, class: "btn" %>
+</div>
+
+<% if @rooms.any? %>
+  <ul class="room-list">
+    <% @rooms.each do |room| %>
+      <li>
+        <%= link_to room.name, room_path(room) %>
+        <% if room.owner == Current.user %>
+          <span class="badge">owner</span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No rooms yet. <%= link_to "Create one!", new_room_path %></p>
+<% end %>
