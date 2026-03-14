@@ -1,0 +1,5 @@
+<div class="message" id="<%= dom_id(message) %>">
+  <span class="message-author"><%= message.user.name %></span>
+  <span class="message-time"><%= message.created_at.strftime("%H:%M") %></span>
+  <p class="message-body"><%= message.body %></p>
+</div>

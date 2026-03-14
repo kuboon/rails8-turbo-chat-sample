@@ -1,0 +1,6 @@
+<%= form_with model: [room, message], id: "message-form", data: { turbo_frame: "_top" } do |f| %>
+  <div class="input-group">
+    <%= f.text_field :body, placeholder: "Type a message...", autocomplete: "off", autofocus: true %>
+    <%= f.submit "Send", class: "btn" %>
+  </div>
+<% end %>
